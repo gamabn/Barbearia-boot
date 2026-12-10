@@ -1,6 +1,7 @@
 import makeWASocket, {
   DisconnectReason,
   useMultiFileAuthState,
+  fetchLatestWaWebVersion,
 } from "@whiskeysockets/baileys";
 import path from "node:path";
 import { mkdir, rm } from "node:fs/promises";
@@ -103,22 +104,45 @@ export async function startWhatsApp(barbeariaId: string): Promise<void> {
   };
 
   sessoes.set(barbeariaId, sessao);
+  //========================================
+  // try {
+  //    const { state, saveCreds } = await useMultiFileAuthState(authDirectory);
+  //
+  //// const socket = makeWASocket({
+  //    auth: state,
+  //    printQRInTerminal: false,
+  //  });
 
+  //   sessao.socket = socket;
+
+  //   socket.ev.on("creds.update", saveCreds);
+  //============================================
   try {
     const { state, saveCreds } = await useMultiFileAuthState(authDirectory);
 
+    // Consulta a versão atual do WhatsApp Web
+    const { version, isLatest } = await fetchLatestWaWebVersion({
+      signal: AbortSignal.timeout(10000),
+    });
+
+    console.log(
+      `📱 [${barbeariaId}] WhatsApp Web: ${version.join(".")} | isLatest=${isLatest}`,
+    );
+
     const socket = makeWASocket({
       auth: state,
+      version,
       printQRInTerminal: false,
     });
 
     sessao.socket = socket;
 
     socket.ev.on("creds.update", saveCreds);
-
     socket.ev.on("connection.update", async (update) => {
       const { connection, lastDisconnect, qr } = update;
-
+      if (connection === "connecting") {
+        console.log(`🔄 Conectando WhatsApp da barbearia ${barbeariaId}`);
+      }
       if (qr) {
         sessao.qrCode = qr;
         sessao.status = "aguardando_qr";
