@@ -1,3 +1,4 @@
+import { botHeaders } from "./botHeaders.js";
 import { obterConfiguracao } from "../../lib/obterConfiguraca.js";
 import type { AgendamentoRetornado } from "./consultarAgendamentos.js";
 
@@ -13,6 +14,7 @@ export async function consultarAgendamentosWhatsApp(
 
   const response = await fetch(
     `${apiUrl}/whatsapp/agendamentos/${encodeURIComponent(barbeariaId)}/${encodeURIComponent(clientPhone)}`,
+    { headers: botHeaders(), redirect: "error" },
   );
 
   if (!response.ok) {

@@ -1,3 +1,4 @@
+import { botHeaders } from "./botHeaders.js";
 import { obterConfiguracao } from "../../lib/obterConfiguraca.js";
 
 export type AgendamentoRetornado = {
@@ -33,6 +34,7 @@ export async function consultarAgendamentos(
 
   const response = await fetch(
     `${apiUrl}/agend/${encodeURIComponent(client_phone)}?barbeariaId=${encodeURIComponent(barbeariaId)}`,
+    { headers: botHeaders(), redirect: "error" },
   );
 
   if (!response.ok) {

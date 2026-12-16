@@ -1,3 +1,4 @@
+import { botHeaders } from "./botHeaders.js";
 import { obterConfiguracao } from "../../lib/obterConfiguraca.js";
 import type { AgendamentoRetornado } from "./consultarAgendamentos.js";
 
@@ -11,7 +12,8 @@ export async function consultarAgendamentosBarbearia(
   }
 
   const response = await fetch(
-    `${apiUrl}/agendamento/${encodeURIComponent(barbeariaId)}`,
+    `${apiUrl}/bot/agendamentos/${encodeURIComponent(barbeariaId)}`,
+    { headers: botHeaders(), redirect: "error" },
   );
 
   if (!response.ok) {

@@ -1,3 +1,4 @@
+import { botHeaders } from "./botHeaders.js";
 import { obterConfiguracao } from "../../lib/obterConfiguraca.js";
 
 type Cliente = {
@@ -31,7 +32,7 @@ export async function garantirCliente(
     `${encodeURIComponent(barbeariaId)}/` +
     `${encodeURIComponent(telefoneLimpo)}`;
 
-  const resposta = await fetch(urlConsulta);
+  const resposta = await fetch(urlConsulta, { headers: botHeaders(), redirect: "error" });
 
   if (resposta.status === 403) {
     throw new Error(

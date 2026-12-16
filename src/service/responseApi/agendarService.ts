@@ -58,10 +58,5 @@ export async function Agendar({ data, barbeariaId }: AgendarParams) {
     );
   }
 
-  console.log("✅ Agendamento criado:", {
-    barbeariaId,
-    resultado,
-  });
-
   return resultado;
 }
